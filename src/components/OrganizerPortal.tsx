@@ -34,6 +34,12 @@ interface OrganizerPortalProps {
 export default function OrganizerPortal({ onClose, onEventCreated, eventsList, onDeleteEvent }: OrganizerPortalProps) {
   // Navigation Menu state
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
   
   // Auth state
   const [userProfile, setUserProfile] = useState<UserProfile | null>(() => {
@@ -820,7 +826,7 @@ export default function OrganizerPortal({ onClose, onEventCreated, eventsList, o
                     <button 
                       onClick={() => {
                         navigator.clipboard.writeText(createdEvent.shortLink);
-                        alert("Shortlink copied!");
+                        showToast("Shortlink copied!");
                       }}
                       className="px-3 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-[10px] font-bold text-white shrink-0 transition-all"
                     >
@@ -867,7 +873,7 @@ export default function OrganizerPortal({ onClose, onEventCreated, eventsList, o
                     type="button"
                     onClick={() => {
                       if (wizardStep === 1 && !eventName) {
-                        alert("Please enter a name for your Event Live Wall!");
+                        showToast("Please enter a name for your Event Live Wall!");
                         return;
                       }
                       if (wizardStep === 6 && pricingTiers[selectedTierIdx].isFree) {
@@ -902,6 +908,14 @@ export default function OrganizerPortal({ onClose, onEventCreated, eventsList, o
         )}
 
       </main>
+
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] bg-neutral-900 border border-indigo-500/30 text-white text-xs px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 animate-fade-in whitespace-nowrap">
+          <Sparkles className="w-4 h-4 text-indigo-400 animate-pulse shrink-0" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
 
     </div>
   );

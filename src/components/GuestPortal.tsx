@@ -43,6 +43,12 @@ export default function GuestPortal({ onClose, eventsList, shotsList, onAddShot 
   const [purchaseSliderVal, setPurchaseSliderVal] = useState(10);
   const [isPurchasingShots, setIsPurchasingShots] = useState(false);
   const [purchaseSuccess, setPurchaseSuccess] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
 
   // Camera device streams
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -67,7 +73,7 @@ export default function GuestPortal({ onClose, eventsList, shotsList, onAddShot 
   // Start real device camera or simulation
   const startCamera = async () => {
     if (shotsLeft <= 0) {
-      alert("No shots left! Please purchase more shots using our Slider below.");
+      showToast("No shots left! Please purchase more shots using our Slider below.");
       return;
     }
     setIsCameraActive(true);
@@ -593,6 +599,14 @@ export default function GuestPortal({ onClose, eventsList, shotsList, onAddShot 
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] bg-neutral-900 border border-pink-500/30 text-white text-xs px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 animate-fade-in whitespace-nowrap">
+          <Sparkles className="w-4 h-4 text-pink-400 animate-pulse shrink-0" />
+          <span>{toastMessage}</span>
         </div>
       )}
 

@@ -235,7 +235,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative bg-[#050505] text-[#f5f5f7] font-sans selection:bg-indigo-500/30 selection:text-white h-screen overflow-hidden">
+    <div className="relative bg-[#050505] text-[#f5f5f7] font-sans selection:bg-indigo-500/30 selection:text-white min-h-screen lg:h-screen lg:overflow-hidden">
       
       {/* Portals Overlay Mounts */}
       {activePortal === "organizer" && (
@@ -294,7 +294,7 @@ export default function App() {
               };
               setEvents(prev => [extraEvent, ...prev]);
               setShots(prev => [extraShot, ...prev]);
-              alert("Injected Penang Heritage Street Walk Live Wall and dynamic guest snapshots into God Mode!");
+              console.log("Injected Penang Heritage Street Walk Live Wall and dynamic guest snapshots into God Mode!");
             }}
           />
         </div>
@@ -395,12 +395,12 @@ export default function App() {
       </div>
 
       {/* ----------------- FULL SCROLL WRAPPER ----------------- */}
-      <div ref={scrollContainerRef} className="scroll-container no-scrollbar w-full h-full">
+      <div ref={scrollContainerRef} className="scroll-container no-scrollbar w-full h-auto lg:h-full">
 
         {/* ================= SECTION 0 - HERO ================= */}
         <section 
           data-section-index="0" 
-          className="h-screen min-h-[600px] flex items-center relative overflow-hidden snap-center"
+          className="min-h-screen lg:h-screen lg:min-h-[600px] flex items-center relative overflow-hidden lg:snap-center py-20 lg:py-0"
         >
           {/* Background Image Layer */}
           <div 
@@ -472,7 +472,7 @@ export default function App() {
         {/* ================= SECTION 2 - DESIGN (VIBE) ================= */}
         <section 
           data-section-index="1" 
-          className="h-screen min-h-[600px] flex items-center relative overflow-hidden snap-center bg-[#050505]"
+          className="min-h-screen lg:h-screen lg:min-h-[600px] flex items-center relative overflow-hidden lg:snap-center bg-[#050505] py-20 lg:py-0"
         >
           <div className="max-w-7xl mx-auto w-full px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
             
@@ -568,7 +568,7 @@ export default function App() {
         {/* ================= SECTION 3 - TECHNOLOGY (APP) ================= */}
         <section 
           data-section-index="2" 
-          className="h-screen min-h-[600px] flex items-center relative overflow-hidden snap-center bg-[#050505]"
+          className="min-h-screen lg:h-screen lg:min-h-[600px] flex items-center relative overflow-hidden lg:snap-center bg-[#050505] py-20 lg:py-0"
         >
           {/* Absolute Glow Overlay background */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[450px] rounded-full bg-indigo-500/10 blur-[130px] pointer-events-none" />
@@ -723,7 +723,7 @@ export default function App() {
         {/* ================= SECTION 4 - FUTURE (WEB3) ================= */}
         <section 
           data-section-index="3" 
-          className="h-screen min-h-[600px] flex items-center relative overflow-hidden snap-center bg-[#050505]"
+          className="min-h-screen lg:h-screen lg:min-h-[600px] flex items-center relative overflow-hidden lg:snap-center bg-[#050505] py-20 lg:py-0"
         >
           {/* Scaled bg image on group hover */}
           <div className="absolute inset-0 overflow-hidden group pointer-events-none">
@@ -772,7 +772,7 @@ export default function App() {
         {/* ================= SECTION 5 - NEW PRICING PLANS ================= */}
         <section 
           data-section-index="4" 
-          className="h-screen min-h-[650px] flex items-center relative overflow-hidden snap-center bg-[#050505] py-12"
+          className="min-h-screen lg:h-screen lg:min-h-[650px] flex items-center relative overflow-hidden lg:snap-center bg-[#050505] py-20 lg:py-12"
         >
           {/* Subtle background glow */}
           <div className="absolute inset-0 pointer-events-none">
@@ -844,7 +844,7 @@ export default function App() {
         {/* ================= SECTION 5B - DIGITAL STOREFRONT ================= */}
         <section 
           data-section-index="55" 
-          className="h-screen min-h-[750px] flex items-center relative overflow-hidden snap-center bg-[#050505] py-6 overflow-y-auto"
+          className="min-h-screen lg:h-screen lg:min-h-[750px] flex items-center relative overflow-hidden lg:snap-center bg-[#050505] py-20 lg:py-6 lg:overflow-y-auto"
         >
           <div className="relative max-w-6xl mx-auto px-6 z-20 w-full">
             <DigitalStorefront 
@@ -860,7 +860,7 @@ export default function App() {
         {/* ================= SECTION 6 - PHOTOBOOK PROMO ================= */}
         <section 
           data-section-index="5" 
-          className="h-screen min-h-[600px] flex items-center relative overflow-hidden snap-center bg-[#050505]"
+          className="min-h-screen lg:h-screen lg:min-h-[600px] flex items-center relative overflow-hidden lg:snap-center bg-[#050505] py-20 lg:py-0"
         >
           {/* Scaled bg image on group hover */}
           <div className="absolute inset-0 overflow-hidden group pointer-events-none">
@@ -988,7 +988,7 @@ export default function App() {
         {/* ================= SECTION 6 - TESTIMONIALS (CLIENT SIGNALS) ================= */}
         <section 
           data-section-index="6" 
-          className="h-screen min-h-[600px] flex items-center relative overflow-hidden snap-center bg-[#030508] border-white/5 border-t"
+          className="min-h-screen lg:h-screen lg:min-h-[600px] flex items-center relative overflow-hidden lg:snap-center bg-[#030508] border-white/5 border-t py-20 lg:py-0"
           id="testimonials"
         >
           {/* Background */}

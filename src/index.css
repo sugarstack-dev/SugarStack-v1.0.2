@@ -21,10 +21,17 @@ body {
 
 /* Scroll Snap Container and utilities */
 .scroll-container {
-  height: 100vh;
-  overflow-y: scroll;
-  scroll-snap-type: y mandatory;
+  height: auto;
+  overflow-y: visible;
   scroll-behavior: smooth;
+}
+
+@media (min-width: 1024px) {
+  .scroll-container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
