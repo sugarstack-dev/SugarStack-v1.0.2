@@ -1,0 +1,6 @@
+{
+  "name": "SugarStack",
+  "description": "SugarStack is a platform that sells one-time event photography packages, featuring a live wall for instant photo sharing, custom camera filters, and printed photobooks.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

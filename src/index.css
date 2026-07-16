@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Global style overrides */
+body {
+  background-color: #050505;
+  color: #f5f5f7;
+  font-family: var(--font-sans);
+  overflow: hidden; /* Handled by scroll container */
+}
+
+/* Custom Selection styling */
+::selection {
+  background-color: rgba(99, 102, 241, 0.3); /* indigo-500/30 */
+  color: #ffffff;
+}
+
+/* Scroll Snap Container and utilities */
+.scroll-container {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* CSS Properties and keyframes for Shiny CTA */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes border-spin {
+  from {
+    --border-angle: 0deg;
+  }
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+/* Blue/Indigo/Purple Shiny CTA */
+.shiny-cta {
+  position: relative;
+  border-radius: 9999px;
+  padding: 1px;
+  background: conic-gradient(from var(--border-angle), transparent 20%, #4f46e5 40%, #c084fc 60%, transparent 80%);
+  animation: border-spin 3.5s linear infinite;
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.25);
+}
+
+.shiny-cta:hover {
+  box-shadow: 0 0 35px rgba(99, 102, 241, 0.45);
+}
+
+.shiny-cta:active {
+  transform: scale(0.98);
+}
+
+.shiny-cta-inner {
+  background: #0d0d0d;
+  border-radius: 9999px;
+  color: white;
+  padding: 0.875rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: background-color 0.3s ease;
+}
+
+.shiny-cta:hover .shiny-cta-inner {
+  background: #141414;
+}
+
+/* Gold Shiny CTA for Web3 Wallet Connect */
+.shiny-cta-gold {
+  position: relative;
+  border-radius: 9999px;
+  padding: 1px;
+  background: conic-gradient(from var(--border-angle), transparent 20%, #eab308 40%, #fef08a 60%, transparent 80%);
+  animation: border-spin 3s linear infinite;
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 25px rgba(234, 179, 8, 0.2);
+}
+
+.shiny-cta-gold:hover {
+  box-shadow: 0 0 35px rgba(234, 179, 8, 0.45);
+}
+
+.shiny-cta-gold:active {
+  transform: scale(0.98);
+}
+
+.shiny-cta-gold-inner {
+  background: #0d0d0d;
+  border-radius: 9999px;
+  color: #fef08a; /* gold text */
+  padding: 0.875rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: all 0.3s ease;
+}
+
+.shiny-cta-gold:hover .shiny-cta-gold-inner {
+  background: #141414;
+  color: white;
+  box-shadow: 0 0 20px rgba(234, 179, 8, 0.2);
+}
+
+/* Mask-Composite border-gradient */
+.border-gradient {
+  position: relative;
+  border-radius: 1rem;
+  background: rgba(13, 13, 13, 0.4);
+}
+
+.border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px; /* border thickness */
+  background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Scroll Animation classes */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-on-scroll.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-delay-100 { transition-delay: 100ms; }
+.animate-delay-200 { transition-delay: 200ms; }
+.animate-delay-300 { transition-delay: 300ms; }
+.animate-delay-400 { transition-delay: 400ms; }
+.animate-delay-500 { transition-delay: 500ms; }
+
+/* Custom sound bars animation in Section 1 */
+@keyframes pulse-bar {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 24px;
+  }
+}
+
+.sound-bar {
+  width: 3px;
+  background-color: #f97316; /* orange-500 */
+  border-radius: 9999px;
+  animation: pulse-bar 1.2s ease-in-out infinite;
+}
+
+.sound-bar:nth-child(1) { animation-delay: 0.1s; }
+.sound-bar:nth-child(2) { animation-delay: 0.4s; }
+.sound-bar:nth-child(3) { animation-delay: 0.2s; }
+.sound-bar:nth-child(4) { animation-delay: 0.6s; }
+.sound-bar:nth-child(5) { animation-delay: 0.3s; }
+.sound-bar:nth-child(6) { animation-delay: 0.5s; }
+.sound-bar:nth-child(7) { animation-delay: 0.15s; }
+.sound-bar:nth-child(8) { animation-delay: 0.45s; }
+
+
+/* Testimonial Wall Scroll Animations and classes */
+@keyframes wallScrollUp {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes wallScrollDown {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.testimonial-wall-track {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  will-change: transform;
+}
+
+.wall-up {
+  animation: wallScrollUp 26s linear infinite;
+}
+
+.wall-down {
+  animation: wallScrollDown 26s linear infinite;
+}
+
+.testimonial-wall-column:hover .testimonial-wall-track {
+  animation-play-state: paused;
+}
+
+.testimonial-wall-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  isolation: isolate;
+}
+
+.testimonial-wall-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+      rgba(3, 6, 10, 0.92) 0%,
+      rgba(3, 6, 10, 0.68) 28%,
+      rgba(3, 6, 10, 0.18) 55%,
+      rgba(3, 6, 10, 0.02) 78%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 1;
+}
+
+.testimonial-wall-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.testimonial-wall-card:hover::before,
+.testimonial-wall-card:hover::after {
+  opacity: 1;
+}
+
+.testimonial-wall-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+.testimonial-wall-card:hover .testimonial-wall-image {
+  transform: scale(1.06);
+  filter: brightness(0.88) saturate(1.05);
+}
+
+.testimonial-wall-content {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 22px 20px 20px;
+  transform: translateY(18px);
+  opacity: 0;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.testimonial-wall-card:hover .testimonial-wall-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.testimonial-wall-quote {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  font-weight: 300;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+
+.testimonial-wall-name {
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+
+.testimonial-wall-role {
+  color: rgba(148, 163, 184, 0.9);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+@media (max-width: 1023px) {
+  .wall-up,
+  .wall-down {
+    animation-duration: 34s;
+  }
+}
+
+@media (max-width: 767px) {
+  .testimonial-wall-mobile-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+  }
+
+  .testimonial-wall-mobile-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .testimonial-wall-mobile-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+  }
+}
+
+
